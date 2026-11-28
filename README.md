@@ -13,7 +13,8 @@ Repair RSV is a macOS repair app and command-line recovery tool for Sony `.RSV` 
 ## Windows
 
 - Installer + portable zip built by `.github/workflows/windows.yml` (Actions artifacts, or Releases on `v*` tags).
-- Portable: unzip, keep `bin\untrunc-rsv.exe` next to `Repair RSV.exe`, run it.
+- The Windows app is not code-signed, so Windows may show "Windows protected your PC" on first launch. Click **More info**, then **Run anyway**.
+- Portable: unzip first (files can't be run or dragged in from inside the zip), keep `bin\untrunc-rsv.exe` next to `Repair RSV.exe`, run it.
 - CLI: `bin\untrunc-rsv.exe -rsv donor.mp4 broken.RSV`
 - Build engine yourself (Linux, mingw-w64): `scripts/build-windows-engine.sh`
 
