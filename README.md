@@ -13,7 +13,8 @@ Repair RSV is a macOS repair app and command-line recovery tool for Sony `.RSV` 
 ## Windows
 
 - Installer + portable zip built by `.github/workflows/windows.yml` (Actions artifacts, or Releases on `v*` tags).
-- Portable: unzip, keep `bin\untrunc-rsv.exe` next to `Repair RSV.exe`, run it.
+- The Windows app is not code-signed, so Windows may show "Windows protected your PC" on first launch. Click **More info**, then **Run anyway**.
+- Portable: unzip first (files can't be run or dragged in from inside the zip), keep `bin\untrunc-rsv.exe` next to `Repair RSV.exe`, run it.
 - CLI: `bin\untrunc-rsv.exe -rsv donor.mp4 broken.RSV`
 - Build engine yourself (Linux, mingw-w64): `scripts/build-windows-engine.sh`
 
@@ -99,15 +100,6 @@ Run the app in development mode:
 
 ```zsh
 npm run dev
-```
-
-App icons are generated from `app/src-tauri/icons/app-icon.svg` (rounded, used for Windows and the README) and `app/src-tauri/icons/app-icon-macos.svg` (full-bleed square, because macOS applies its own rounding):
-
-```zsh
-cd app
-npx tauri icon src-tauri/icons/app-icon.svg
-npx tauri icon src-tauri/icons/app-icon-macos.svg -o /tmp/repair-rsv-macos-icon
-cp /tmp/repair-rsv-macos-icon/icon.icns src-tauri/icons/icon.icns
 ```
 
 Rebuild only the command-line recovery binary:
