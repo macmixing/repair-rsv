@@ -1,0 +1,108 @@
+name: Bug report
+description: A repair failed or the recovered file has problems.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! The more detail you share, the faster we can help.
+
+        **Please don't attach private or client footage.** Logs and descriptions are usually enough. If a sample is needed, we'll figure out a way to share it privately.
+
+  - type: input
+    id: camera
+    attributes:
+      label: Camera model
+      placeholder: Sony FX30
+    validations:
+      required: true
+
+  - type: input
+    id: recording-mode
+    attributes:
+      label: Recording mode
+      description: Format, resolution, frame rate, and audio setup.
+      placeholder: XAVC HS 4K, 50p, 4:2:0 10-bit, 4 audio channels (24-bit)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: donor
+    attributes:
+      label: Donor clip
+      description: Where did the donor clip come from?
+      options:
+        - Same camera and same recording mode
+        - Same camera, different recording mode
+        - Different camera
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: Operating system version
+      placeholder: macOS 26.1 or Windows 11 24H2
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Repair RSV version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      multiple: true
+      options:
+        - The repair failed with an error
+        - The video is broken or glitchy
+        - The audio is noise or distorted
+        - The audio and video are out of sync
+        - The recovered file is shorter than expected
+        - Problem with the app itself (buttons, drag and drop, Reveal Output)
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you expected, what you got, and how the recording was interrupted if you know.
+    validations:
+      required: true
+
+  - type: textarea
+    id: engine-output
+    attributes:
+      label: Engine output
+      description: |
+        Run the engine that ships with the app and paste everything it prints:
+        - macOS: `"/Applications/Repair RSV.app/Contents/Resources/bin/untrunc-rsv" -rsv donor.mp4 broken.RSV`
+        - Windows (portable zip): `bin\untrunc-rsv.exe -rsv donor.mp4 broken.RSV` from the unzipped folder
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues, including closed ones.
+          required: true
+        - label: I did not attach private or client footage.
+          required: true
