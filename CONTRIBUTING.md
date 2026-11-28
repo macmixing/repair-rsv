@@ -23,7 +23,9 @@ Repair RSV exists so nobody has to pay to get their footage back from an interru
   - Whether the donor clip came from the same camera and recording mode.
   - Your operating system and version, and the Repair RSV version.
   - What happened vs. what you expected (for example: video plays but audio is noise, or the repair stops early).
-  - The engine output from the command line. Run `bin/untrunc-rsv -rsv donor.mp4 broken.RSV` and paste what it prints, especially the `measured audio chunk` and `Duration of` lines.
+  - The engine output from the command line, especially the `measured audio chunk` and `Duration of` lines. Run the engine that ships with the app:
+    - macOS: `"/Applications/Repair RSV.app/Contents/Resources/bin/untrunc-rsv" -rsv donor.mp4 broken.RSV`
+    - Windows (portable zip): `bin\untrunc-rsv.exe -rsv donor.mp4 broken.RSV` from the unzipped folder
 - **Please don't upload private or client footage to public issues.** Logs and descriptions are usually enough. If a sample is needed, we'll figure out a way to share it privately.
 
 ## Pull Requests
@@ -40,14 +42,15 @@ Repair RSV exists so nobody has to pay to get their footage back from an interru
 
 ### Engine Changes
 
-If you change the recovery engine in `source/untrunc-rsv`, build it and run the RSV recovery fixtures:
+If you change the recovery engine in `source/untrunc-rsv`, build it and run the RSV recovery fixtures on macOS (needs [Homebrew](https://brew.sh)):
 
 ```zsh
+brew install ffmpeg pkgconf
 ./scripts/build-from-source.sh
 ./tests/rsv/run.sh bin/untrunc-rsv
 ```
 
-See the [README](README.md#development) for setup. The format notes in [RSV_FILE_FORMAT.md](source/untrunc-rsv/RSV_FILE_FORMAT.md) explain how RSV files are laid out.
+Windows engine builds are cross-compiled on Linux with mingw-w64 using `scripts/build-windows-engine.sh`. See the [README](README.md#development) for app setup. The format notes in [RSV_FILE_FORMAT.md](source/untrunc-rsv/RSV_FILE_FORMAT.md) explain how RSV files are laid out.
 
 ### Submission
 
