@@ -21,6 +21,10 @@ use tauri::{
     AppHandle, Emitter, Manager,
 };
 
+/// Windows process creation flag that keeps helper processes from opening a console window.
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
 struct RepairState {
     child_pid: Mutex<Option<u32>>,
     cancelled: AtomicBool,
@@ -66,7 +70,7 @@ fn start_repair(
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
-        command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW: no console flash
+        command.creation_flags(CREATE_NO_WINDOW);
     }
     let mut child = command
         .arg("-rsv")
@@ -167,9 +171,13 @@ fn cancel_repair(state: tauri::State<'_, RepairState>) -> Result<(), String> {
     match pid {
         Some(pid) => {
             #[cfg(windows)]
-            let status = Command::new("taskkill")
-                .args(["/PID", &pid.to_string(), "/T", "/F"])
-                .status();
+            let status = {
+                use std::os::windows::process::CommandExt;
+                Command::new("taskkill")
+                    .args(["/PID", &pid.to_string(), "/T", "/F"])
+                    .creation_flags(CREATE_NO_WINDOW)
+                    .status()
+            };
             #[cfg(not(windows))]
             let status = Command::new("kill")
                 .arg("-TERM")
@@ -197,10 +205,13 @@ fn reveal_output(output_path: String) -> Result<(), String> {
 
     #[cfg(windows)]
     let result = {
-        // explorer needs "/select,<path>" as one argument
-        let mut arg = std::ffi::OsString::from("/select,");
+        // explorer only parses /select,"<path>" with the quotes around the path alone;
+        // arg() would quote the whole argument when the path has spaces.
+        use std::os::windows::process::CommandExt;
+        let mut arg = std::ffi::OsString::from("/select,\"");
         arg.push(&path);
-        Command::new("explorer").arg(arg).status()
+        arg.push("\"");
+        Command::new("explorer").raw_arg(arg).status()
     };
     #[cfg(not(windows))]
     let result = Command::new("open").arg("-R").arg(path).status();
