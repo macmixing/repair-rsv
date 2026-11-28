@@ -101,6 +101,15 @@ Run the app in development mode:
 npm run dev
 ```
 
+App icons are generated from `app/src-tauri/icons/app-icon.svg` (rounded, used for Windows and the README) and `app/src-tauri/icons/app-icon-macos.svg` (full-bleed square, because macOS applies its own rounding):
+
+```zsh
+cd app
+npx tauri icon src-tauri/icons/app-icon.svg
+npx tauri icon src-tauri/icons/app-icon-macos.svg -o /tmp/repair-rsv-macos-icon
+cp /tmp/repair-rsv-macos-icon/icon.icns src-tauri/icons/icon.icns
+```
+
 Rebuild only the command-line recovery binary:
 
 ```zsh
