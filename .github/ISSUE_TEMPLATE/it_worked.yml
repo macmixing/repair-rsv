@@ -1,0 +1,48 @@
+name: It worked!
+description: Share a camera and recording mode that Repair RSV recovered.
+title: "It worked: "
+labels: ["camera report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        So glad you got your footage back! 🎉 Sharing your camera and recording mode helps other people know Repair RSV works for their setup.
+
+  - type: input
+    id: camera
+    attributes:
+      label: Camera model
+      placeholder: Sony A7 IV
+    validations:
+      required: true
+
+  - type: input
+    id: recording-mode
+    attributes:
+      label: Recording mode
+      description: Format, resolution, frame rate, and audio setup.
+      placeholder: XAVC S 4K, 23.98p, 4:2:2 10-bit, stereo audio (16-bit)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Repair RSV version
+      placeholder: "0.2.0"
+
+  - type: textarea
+    id: story
+    attributes:
+      label: Anything else?
+      description: How long the recording was, how it got interrupted, or anything you'd like to share.
