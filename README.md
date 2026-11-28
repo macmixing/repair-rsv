@@ -8,7 +8,7 @@
   Free and open source Sony <code>.RSV</code> recovery for macOS and Windows.
 </p>
 
-Repair RSV is a macOS repair app and command-line recovery tool for Sony `.RSV` files left behind by interrupted recordings. It is built to make RSV recovery accessible without expensive proprietary repair services.
+Repair RSV is a macOS and Windows repair app and command-line recovery tool for Sony `.RSV` files left behind by interrupted recordings. It is built to make RSV recovery accessible without expensive proprietary repair services.
 
 ## Windows
 
@@ -26,7 +26,7 @@ Repair RSV uses a donor clip from the same camera/recording mode to rebuild a pl
 
 ## What's Included
 
-- `app`: macOS Tauri desktop app with drag/drop repair UI
+- `app`: macOS and Windows Tauri desktop app with drag/drop repair UI
 - `bin/untrunc-rsv`: patched command-line recovery binary
 - `lib`: bundled FFmpeg/Homebrew dylibs generated during release builds
 - `source/untrunc-rsv`: full patched C++ source for the recovery engine
