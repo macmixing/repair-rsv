@@ -9,7 +9,7 @@ MAIN_EXE="$APP_BUNDLE/Contents/MacOS/repair-rsv"
 HELPER_EXE="$APP_BUNDLE/Contents/Resources/bin/untrunc-rsv"
 STAGING="/tmp/repair-rsv-dmg-staging"
 DMG_TMP="/tmp/Repair-RSV-notary.dmg"
-DMG_OUT="$APP_DIR/dist-bundle/Repair RSV_0.1.0_aarch64.dmg"
+DMG_OUT="$APP_DIR/dist-bundle/Repair RSV_0.2.0_aarch64.dmg"
 SIGNING_IDENTITY="${SIGNING_IDENTITY:-Developer ID Application: Dominic Esposito (U7YT4DBC54)}"
 TIMESTAMP_ARG=()
 

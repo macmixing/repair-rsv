@@ -1,6 +1,6 @@
 [package]
 name = "repair-rsv"
-version = "0.1.0"
+version = "0.2.0"
 description = "One-click Sony RSV repair app"
 authors = ["Repair RSV"]
 edition = "2021"
